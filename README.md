@@ -47,14 +47,52 @@ export function createPanelPins(): PanelPins {
 
 ## 安装
 
-把本目录放进 profile 的 `node_modules`，或作为本地包安装：
+三种渠道任选其一。**安装后重启 DSH**，然后取消固定任意面板再重启验证。
+
+### 1. 从 npm 安装（推荐）
 
 ```powershell
-dsh plugin --profile desktop add file:D:\DSH_Data\default-workspace\dsh-sidebar-pin-persist
+dsh plugin --profile desktop add dsh-sidebar-pin-persist
 ```
 
-包内 `cordis.patch.yml` 声明了 `insert` 行，安装后会自动挂载，不需要手改 profile 的 patch 文件。
-安装后**重启 DSH**，然后取消固定任意面板并重启验证。
+锁定版本：
+
+```powershell
+dsh plugin --profile desktop add dsh-sidebar-pin-persist@0.1.0
+```
+
+### 2. 从 GitHub 安装
+
+适合想跟最新提交、或 npm 尚未发布时使用：
+
+```powershell
+dsh plugin --profile desktop add github:L1224523855/dsh-sidebar-pin-persist
+```
+
+锁定到某个提交或标签，在仓库地址后加 `#<ref>`：
+
+```powershell
+dsh plugin --profile desktop add github:L1224523855/dsh-sidebar-pin-persist#v0.1.0
+```
+
+### 3. 从本地目录安装
+
+适合自己改代码、或离线环境：
+
+```powershell
+git clone https://github.com/L1224523855/dsh-sidebar-pin-persist.git
+dsh plugin --profile desktop add file:D:\path\to\dsh-sidebar-pin-persist
+```
+
+包内 `cordis.patch.yml` 声明了 `insert` 行，三条渠道安装后都会自动挂载，不需要手改 profile 的 patch 文件。
+
+### 卸载
+
+```powershell
+dsh plugin --profile desktop remove dsh-sidebar-pin-persist
+```
+
+卸载后已保存的固定状态仍留在 `localStorage` 里；重新安装会继续沿用。
 
 ## 验证
 
@@ -72,3 +110,8 @@ node test/manifest.mjs .   # 清单 / patch YAML / bundle 协议形状
 - 依赖 `ui-sidebar` 通过公开 slot 注册表暴露条目，以及 `sidebar` 组件接收 `useEntryPins` / `setPinned` 两个 prop。
   宿主若重命名这两个 prop，本插件会静默失效（侧栏照常工作，只是不再持久化）。
 - 宿主自带的 `panel-pins.ts` 内存 store 被旁路：侧栏内部读写走本插件。其他插件目前不消费该 store，故无冲突。
+- 适配的 DSH 版本范围：`>=0.3.0-rc.1 <0.4.0`（见 `package.json` 的 `dsh.engines`）。
+
+## 许可证
+
+MIT
