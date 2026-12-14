@@ -47,23 +47,11 @@ export function createPanelPins(): PanelPins {
 
 ## 安装
 
-三种渠道任选其一。**安装后重启 DSH**，然后取消固定任意面板再重启验证。
+**安装后重启 DSH**，然后取消固定任意面板再重启验证。
 
-### 1. 从 npm 安装（推荐）
+### 1. 从 GitHub 安装（推荐）
 
-```powershell
-dsh plugin --profile desktop add dsh-sidebar-pin-persist
-```
-
-锁定版本：
-
-```powershell
-dsh plugin --profile desktop add dsh-sidebar-pin-persist@0.1.0
-```
-
-### 2. 从 GitHub 安装
-
-适合想跟最新提交、或 npm 尚未发布时使用：
+直接从仓库安装，始终拿到最新提交：
 
 ```powershell
 dsh plugin --profile desktop add github:L1224523855/dsh-sidebar-pin-persist
@@ -75,7 +63,7 @@ dsh plugin --profile desktop add github:L1224523855/dsh-sidebar-pin-persist
 dsh plugin --profile desktop add github:L1224523855/dsh-sidebar-pin-persist#v0.1.0
 ```
 
-### 3. 从本地目录安装
+### 2. 从本地目录安装
 
 适合自己改代码、或离线环境：
 
@@ -84,7 +72,23 @@ git clone https://github.com/L1224523855/dsh-sidebar-pin-persist.git
 dsh plugin --profile desktop add file:D:\path\to\dsh-sidebar-pin-persist
 ```
 
-包内 `cordis.patch.yml` 声明了 `insert` 行，三条渠道安装后都会自动挂载，不需要手改 profile 的 patch 文件。
+### 3. 从 npm 安装
+
+包已按 npm 规范准备好（`publishConfig.access=public`、`files` 白名单、无 `private` 字段，
+`npm pack --dry-run` 已核对产物只含 6 个必要文件），**但尚未发布到 registry**。
+发布后即可用：
+
+```powershell
+dsh plugin --profile desktop add dsh-sidebar-pin-persist
+```
+
+维护者发布命令：
+
+```powershell
+npm publish
+```
+
+包内 `cordis.patch.yml` 声明了 `insert` 行，安装后都会自动挂载，不需要手改 profile 的 patch 文件。
 
 ### 卸载
 
