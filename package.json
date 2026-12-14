@@ -1,0 +1,37 @@
+{
+  "name": "dsh-sidebar-pin-persist",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "让 DSH 左侧栏的「取消固定」长久生效：面板的固定/取消固定选择保存到浏览器本地，重启后仍然保持，而不是每次重置。",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "license": "MIT"
+}

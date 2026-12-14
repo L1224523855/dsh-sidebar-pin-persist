@@ -1,0 +1,8 @@
+# dsh-sidebar-pin-persist bundle patch: mount the plugin row.
+#
+# The host half is an empty apply(); all the work happens in the browser half
+# (client.js), which observes the sidebar's own unpinned-panel store through the
+# public slot registry and mirrors it into this browser's localStorage.
+- insert:
+    - id: sidebar-pin-persist
+      name: dsh-sidebar-pin-persist
