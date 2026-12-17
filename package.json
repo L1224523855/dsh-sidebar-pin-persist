@@ -1,14 +1,17 @@
 {
   "name": "dsh-sidebar-pin-persist",
-  "version": "0.1.0",
-  "description": "让 DSH 左侧栏的「取消固定」长久生效：面板的固定/取消固定选择保存到浏览器本地，重启后仍然保持，而不是每次重置。",
+  "version": "0.2.1",
+  "description": "让 DSH 左侧栏的固定/取消固定长久生效，并支持拖拽排序：固定组与非固定组各自独立排序，可直接从一组拖到另一组。",
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "sidebar",
     "pin",
-    "persistence"
+    "persistence",
+    "drag",
+    "reorder",
+    "sort"
   ],
   "license": "MIT",
   "author": "L1224523855",
